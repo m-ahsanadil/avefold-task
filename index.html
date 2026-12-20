@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Muhammad Ahsan Adil — Full-Stack Developer</title>
+  <script>
+    (() => {
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('profile-theme');
+      } catch (error) {
+        // Storage can be disabled; the system preference remains the fallback.
+      }
+      const theme = savedTheme === 'light' || savedTheme === 'dark'
+        ? savedTheme
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f6fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #647087;
+      --accent: #3449c7;
+      --accent-soft: #edf0ff;
+      --border: #e5e9f2;
+      --shadow: 0 24px 70px rgba(28, 42, 75, .12);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101522;
+      --card: #192132;
+      --text: #f1f4fb;
+      --muted: #c0c9d9;
+      --accent: #bdc8ff;
+      --accent-soft: #293452;
+      --border: #2b354a;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .32);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px max(16px, env(safe-area-inset-right)) 24px max(16px, env(safe-area-inset-left));
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .card {
+      position: relative;
+      width: min(100%, 460px);
+      min-width: 0;
+      padding: 72px clamp(20px, 7vw, 48px) clamp(28px, 7vw, 48px);
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform .2s ease, background-color .25s ease;
+    }
+
+    .theme-toggle:hover { transform: rotate(12deg); }
+    :where(button, a):focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .theme-toggle svg { width: 20px; height: 20px; }
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+      margin: 16px auto 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #9b7bff);
+      color: #fff;
+      font-size: 30px;
+      font-weight: 750;
+      letter-spacing: -1px;
+      box-shadow: 0 10px 24px rgba(83, 109, 254, .24);
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 6vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -.045em;
+    }
+
+    .role {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .email {
+      display: inline-block;
+      max-width: 100%;
+      margin-top: 10px;
+      color: var(--accent);
+      font-size: .92rem;
+      overflow-wrap: anywhere;
+      text-underline-offset: 3px;
+    }
+
+    .actions { margin-top: 24px; }
+
+    .save-contact {
+      min-height: 44px;
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: #3449c7;
+      color: #fff;
+      font: inherit;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter .18s ease, transform .18s ease;
+    }
+
+    .save-contact:hover { filter: brightness(.92); transform: translateY(-1px); }
+
+    .status {
+      display: block;
+      min-height: 1.5em;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: .875rem;
+      line-height: 1.5;
+    }
+
+    .divider {
+      height: 1px;
+      margin: 30px 0 24px;
+      background: var(--border);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills li {
+      padding: 10px 15px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    @media (max-width: 380px) {
+      body { padding: 16px; }
+      .card { padding: 64px 20px 24px; border-radius: 22px; }
+      .skills { gap: 8px; }
+      .skills li { padding: 9px 12px; font-size: .85rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="profile-name">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch theme">
+      <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.1 15.3A8.5 8.5 0 0 1 8.7 3.9 8.5 8.5 0 1 0 20.1 15.3Z" />
+      </svg>
+    </button>
+
+    <div class="avatar" aria-hidden="true">MA</div>
+    <p class="eyebrow">Personal Profile</p>
+    <h1 id="profile-name">Muhammad Ahsan Adil</h1>
+    <p class="role">Full-Stack Developer</p>
+    <a class="email" id="profile-email" href="mailto:muhammadmahsanadil@gmail.com">muhammadmahsanadil@gmail.com</a>
+
+    <div class="actions">
+      <button class="save-contact" id="save-contact" type="button">Save contact</button>
+      <span class="status" id="contact-status" role="status" aria-live="polite" aria-atomic="true"></span>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+    <h2 id="skills-heading">Technical skills</h2>
+    <ul class="skills" aria-labelledby="skills-heading">
+      <li>TypeScript</li>
+      <li>JavaScript</li>
+      <li>React</li>
+    </ul>
+  </main>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const saveButton = document.getElementById('save-contact');
+      const status = document.getElementById('contact-status');
+
+      function setTheme(theme) {
+        const dark = theme === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        button.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+        button.setAttribute('aria-pressed', String(dark));
+        button.title = `Switch to ${dark ? 'light' : 'dark'} mode`;
+        const paths = dark
+          ? ['circle:12 12 4', 'path:12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42']
+          : ['path:M20.1 15.3A8.5 8.5 0 0 1 8.7 3.9 8.5 8.5 0 1 0 20.1 15.3Z'];
+        icon.replaceChildren(...paths.map(spec => {
+          const [tag, attributes] = spec.split(':');
+          const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+          if (tag === 'circle') {
+            const [cx, cy, r] = attributes.split(' ');
+            element.setAttribute('cx', cx);
+            element.setAttribute('cy', cy);
+            element.setAttribute('r', r);
+          } else {
+            element.setAttribute('d', attributes);
+          }
+          return element;
+        }));
+      }
+
+      setTheme(root.dataset.theme);
+      button.addEventListener('click', () => {
+        const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(theme);
+        try {
+          localStorage.setItem('profile-theme', theme);
+        } catch (error) {
+          // The in-page theme and button still work when storage is unavailable.
+        }
+      });
+
+      saveButton.addEventListener('click', () => {
+        const name = document.getElementById('profile-name').textContent.trim();
+        const role = document.querySelector('.role').textContent.trim();
+        const email = document.getElementById('profile-email').textContent.trim();
+        const escapeVCard = value => value.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+        const vCard = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          `FN:${escapeVCard(name)}`,
+          `TITLE:${escapeVCard(role)}`,
+          `EMAIL;TYPE=INTERNET:${escapeVCard(email)}`,
+          'END:VCARD',
+          ''
+        ].join('\r\n');
+        const url = URL.createObjectURL(new Blob([vCard], { type: 'text/vcard;charset=utf-8' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'muhammad-ahsan-adil.vcf';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        status.textContent = 'Contact download started.';
+      });
+    })();
+  </script>
+</body>
+</html>
